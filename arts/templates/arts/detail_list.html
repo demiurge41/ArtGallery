@@ -1,0 +1,35 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<div class="art" style="width: 100%; border: 2px solid black; margin: 20px">
+
+    {% if list_Art.image %}
+        <img src="{{ list_Art.image.url }}" width="20%">
+    {% endif %}
+    <h2>{{ list_Art.title }}</h2>
+
+    <p>Описание: {{ list_Art.description }}</p>
+    <p>Год создания: {{ list_Art.year_of_creation }}</p>
+    <p>Автор: {{ list_Art.author }}</p>
+    <p>Категория: {{ list_Art.category }}</p>
+    <p>Материалы: 
+        {% for m in list_Art.materials.all %}
+            {{ m.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            Нет материалов
+        {% endfor %}</p>
+
+    <p>Теги: 
+        {% for t in list_Art.tags.all %}
+            {{ t.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            Нет тегов
+        {% endfor %}</p>
+
+    <p>Дата создания записи: {{ list_Art.created_at }}</p>
+    <p>Дата последнего записи: {{ list_Art.updated_at }}</p>
+
+    <button onclick="history.back()" class="btn btn-secondary mt-3">Назад</button>
+
+</div>
+{% endblock content %}

@@ -1,0 +1,11 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<div style="width: 100%; border: 1px solid; border-color: black; margin: 10px;">
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit" style="margin: 10px">Sign up</button>
+    </form>
+</div>  
+{% endblock content %}

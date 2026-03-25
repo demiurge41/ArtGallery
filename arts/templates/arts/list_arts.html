@@ -1,0 +1,41 @@
+{% extends 'home.html'%}
+
+{% block content %}
+
+<div style="width: 100%; border: 3px solid; border-color: black; margin: 1px">
+    
+    <form action="" method="GET" enctype="multipart/form-data"> 
+
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit" style="margin: 1px">Search <i class="bi bi-plus"></i> 
+        </button>
+    </form>
+</div>
+
+{% for art in arts %}
+<div class="art" style="width: 100%; border: 2px solid black; margin: 10px">
+
+    <h2>{{ art.title }}</h2>
+
+    <p>{{ art.description }}</p>
+    <p>{{ art.year_of_creation }}</p>
+    <p>{{ art.category }}</p>
+
+    <p>{{ art.created_at }}</p>
+    <p>{{ art.updated_at }}</p>
+
+    <a href="/arts/{{ art.id }}/">
+        <button>Read</button>
+    </a>
+    
+
+</div>
+{% endfor %}
+<nav aria-label="Page navigation example">
+    <ul class="pagination">
+        {% for i in list_pages %}
+        <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endblock content %}

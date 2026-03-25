@@ -16,7 +16,31 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.conf import settings
+from arts.views import home, list_Arts, detail_list, create_art
+from django.conf.urls.static import static
+from users.views import sign_up, sign_out, sign_in 
+from django.conf.urls import static
+
+
+
+users = [
+    path("users/sign-up/", sign_up),
+    path("users/sign-in/", sign_in),
+    path("users/sign-out/", sign_out)
+]
+
+arts = [
+    path("arts/", list_Arts),
+    path("arts/<int:id>/", detail_list),
+    path("arts/create/", create_art)
+]
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-]
+    path("", home),
+    *arts,
+    *users
+] + static.static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
